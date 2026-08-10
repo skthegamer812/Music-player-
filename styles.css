@@ -1,0 +1,65 @@
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:100%;height:100%;overflow:hidden}
+body{font-family:Poppins,"Noto Sans Devanagari",sans-serif;color:#fff;background:#000}
+button{font:inherit;cursor:pointer}
+.bg{position:fixed;inset:0;z-index:-2;background:#000;overflow:hidden}
+.bg-layer{position:absolute;inset:0;background-position:center;background-size:cover;background-repeat:no-repeat;opacity:0;transition:opacity 1.5s ease-in-out;will-change:opacity}
+.bg-layer.active{opacity:1}
+.bg-layer-1{background-image:linear-gradient(to bottom,#0002,#000b),url("https://i.imgur.com/EeqH87d.png")}
+.bg-layer-2{background-image:linear-gradient(to bottom,#0002,#000b),url("https://i.imgur.com/1uWMRP3.jpeg")}
+.bg-layer-3{background-image:linear-gradient(to bottom,#0002,#000b),url("https://i.imgur.com/fLOmUw8.jpeg")}
+
+.app{height:100dvh;display:flex;flex-direction:column;padding:12px 12px max(14px,env(safe-area-inset-bottom))}
+.topbar{height:52px;position:relative;display:flex;align-items:center;justify-content:center}
+.live-clock{position:absolute;left:0;top:0;min-width:78px;padding:8px 9px;border:1px solid #fff3;border-radius:12px;background:#0006;backdrop-filter:blur(14px);font:700 12px/1 Poppins,sans-serif;text-align:center;box-shadow:0 6px 18px #0005}
+.visit-counter{padding:7px 12px;border:1px solid #fff2;border-radius:999px;background:#0004;backdrop-filter:blur(12px);font-size:10px;opacity:.9}
+.brand{position:absolute;right:0;top:0;display:flex;align-items:center;gap:8px;text-align:right}
+.brand-icon{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:#0006;backdrop-filter:blur(12px);font-size:21px}
+.brand b{display:block;font-size:13px;line-height:1.1}
+.brand small{display:block;font-size:7px;letter-spacing:1.5px;opacity:.55;margin-top:2px}
+
+.horn{position:absolute;left:12px;top:50%;transform:translateY(-50%);z-index:20;display:flex;align-items:center;gap:8px;padding:9px 12px;border:1px solid #fff3;border-radius:16px;background:#0007;color:#fff;backdrop-filter:blur(16px);box-shadow:0 10px 30px #0006}
+.horn-icon{font-size:22px;display:block}
+.horn b{display:block;font:800 11px "Noto Sans Devanagari";white-space:nowrap}
+.horn small{display:block;font-size:6px;letter-spacing:1px;opacity:.55;text-align:left}
+.horn-wobble{animation:hornWobble .55s ease-in-out}
+@keyframes hornWobble{0%,100%{transform:translateY(-50%) rotate(0) scale(1)}15%{transform:translateY(-50%) rotate(-8deg) scale(1.05)}30%{transform:translateY(-50%) rotate(8deg) scale(1.05)}45%{transform:translateY(-50%) rotate(-6deg) scale(1.03)}60%{transform:translateY(-50%) rotate(6deg) scale(1.03)}75%{transform:translateY(-50%) rotate(-3deg) scale(1.01)}}
+
+main{flex:1;display:flex;align-items:center;justify-content:center}
+.quote-wrap{text-align:center;width:min(900px,95%);text-shadow:0 4px 18px #000}
+.quote-wrap>div{font:800 clamp(24px,6.5vw,44px)/1.4 "Noto Sans Devanagari";transition:opacity .25s}
+.quote-btn{margin-top:10px;width:31px;height:31px;border-radius:50%;border:1px solid #fff4;background:#0005;color:#fff;backdrop-filter:blur(10px);font-size:17px}
+
+.dock{width:100%;max-width:720px;margin:auto;position:relative}
+.player{position:relative;z-index:10;padding:14px;border:1px solid #fff4;border-radius:23px;background:#0008;backdrop-filter:blur(18px);box-shadow:0 18px 45px #0008}
+.track{display:flex;align-items:center;gap:10px}
+.track img{width:48px;height:48px;border-radius:12px;object-fit:cover;background:#222}
+.meta{min-width:0;flex:1}
+.meta b{display:block;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.meta small{font-size:8px;opacity:.5}
+.list-btn{width:35px;height:35px;border:1px solid #fff3;border-radius:10px;background:#fff1;color:#fff;font-size:20px}
+.seek-row{display:flex;align-items:center;gap:7px;margin:12px 0 9px;font-size:8px;opacity:.7}
+.seek{height:20px;position:relative;flex:1;cursor:pointer}
+.road{position:absolute;left:0;right:0;top:50%;height:4px;transform:translateY(-50%);border-radius:4px;background:#fff3}
+.fill{position:absolute;left:0;top:50%;width:0;height:4px;transform:translateY(-50%);border-radius:4px;background:#fff}
+#truck{position:absolute;left:0;top:50%;transform:translate(-50%,-50%) scaleX(-1);font-size:22px;filter:drop-shadow(0 3px 4px #000);transition:left .12s linear;pointer-events:none}
+.controls{display:flex;align-items:center;justify-content:center;gap:19px}
+.controls button{width:34px;height:40px;border:0;background:none;color:#fff;font-size:17px}
+.controls .play{width:52px;height:52px;border-radius:50%;background:#fff;color:#111;font-size:20px}
+.controls .play:disabled{opacity:.55}
+
+.playlist{position:absolute;left:12px;right:12px;bottom:calc(100% + 20px);z-index:50;max-height:48dvh;overflow:auto;padding:11px;border-radius:19px;background:#080808aa;border:1px solid #fff3;backdrop-filter:blur(22px);box-shadow:0 -14px 45px #0007;transform-origin:bottom center;transform:translateY(18px) scale(.72,.06);opacity:0;pointer-events:none;transition:transform .38s cubic-bezier(.16,1.35,.3,1),opacity .2s}
+.playlist.open{transform:translateY(0) scale(1);opacity:1;pointer-events:auto}
+.playlist-head{display:flex;justify-content:space-between;padding:2px 3px 8px;font-size:11px}
+.playlist-head span{font-size:8px;opacity:.5}
+.item{width:100%;display:flex;align-items:center;gap:8px;padding:7px;margin-bottom:5px;border:1px solid #fff1;border-radius:10px;background:#fff1;color:#fff;text-align:left}
+.item.active{background:#fff3;border-color:#fff4}
+.item img{width:48px;height:30px;object-fit:cover;border-radius:5px}
+.item-info{min-width:0;flex:1}
+.item-title{font-size:9px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.item-no{font-size:7px;opacity:.45}
+
+#yt-player{position:absolute;width:1px;height:1px;left:-100px;top:-100px;opacity:0;pointer-events:none}
+@media(max-width:600px){.horn{padding:8px 9px}.horn b{font-size:10px}.brand b{font-size:12px}.brand small{font-size:6px}.visit-counter{font-size:9px}}
+@media(max-width:420px){.live-clock{min-width:68px;font-size:11px}.brand-icon{width:36px;height:36px}.brand b{font-size:11px}.horn{left:7px}.horn-icon{font-size:19px}.horn small{font-size:5px}.quote-wrap>div{font-size:24px}.player{padding:11px}}
+@media(max-height:650px){.quote-wrap>div{font-size:22px}.player{padding:10px}.playlist{max-height:43dvh}}
